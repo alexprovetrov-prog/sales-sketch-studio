@@ -12,7 +12,7 @@ An example extension for [Excalidraw](https://github.com/excalidraw/excalidraw),
 
 ## Sales demo and pilot offer
 
-Open [demo.html](demo.html) in a browser (download the file from GitHub first). It includes a three-step interactive calculation, printable sample proposal and a local request draft. See [OFFER.ru.md](OFFER.ru.md) for the proposed pilot scope and personalized message. The 14,900 ₽ price is a hypothesis, not a license fee or a confirmed sale.
+Open the [live demo](https://alexprovetrov-prog.github.io/sales-sketch-studio/) or download [demo.html](demo.html) and open it in a browser. The published page is served from the `sales-demo-pages` branch; update its `index.html` from the generated `demo.html` when releasing changes. It includes a three-step interactive calculation, printable sample proposal and a local request draft. See [OFFER.ru.md](OFFER.ru.md) for the proposed pilot scope and personalized message. The 14,900 ₽ price is a hypothesis, not a license fee or a confirmed sale.
 
 Regenerate the standalone demo after changing the product modules with `npm run build:landing`, then run `npm test`.
 
