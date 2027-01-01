@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "test": "node --test"
+    "test": "node --test",
+    "build:landing": "node scripts/build-landing.mjs"
   },
   "dependencies": {
     "@excalidraw/excalidraw": "0.18.0",
