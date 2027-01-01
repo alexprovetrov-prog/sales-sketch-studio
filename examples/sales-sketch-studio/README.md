@@ -18,11 +18,11 @@ Regenerate the standalone demo after changing the product modules with `npm run 
 
 ## Run
 
-Node.js 20.19+ or 22.12+ and npm:
+Node.js 20.19+ or 22.13+ and npm. This standalone example is excluded from the root pnpm workspace because it uses its own checked-in npm lockfile and the published React component, rather than the workspace packages. The dedicated Sales Sketch Studio workflow runs the locked install, tests and build independently; upstream workflows remain intact.
 
 ~~~sh
 cd examples/sales-sketch-studio
-npm install
+npm ci
 npm test
 npm run dev
 ~~~
