@@ -1,0 +1,31 @@
+name: Sales Sketch Studio
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    paths:
+      - 'examples/sales-sketch-studio/**'
+      - '.github/workflows/sales-sketch-studio.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: examples/sales-sketch-studio
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.x
+          cache: npm
+          cache-dependency-path: examples/sales-sketch-studio/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm run build:landing
+      - run: git diff --exit-code -- demo.html
