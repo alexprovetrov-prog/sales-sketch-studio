@@ -2,6 +2,8 @@ packages:
   - excalidraw-app
   - packages/*
   - examples/*
+  # Standalone example uses its own npm lockfile and dedicated CI.
+  - '!examples/sales-sketch-studio'
 
 overrides:
   strip-ansi: 6.0.1
