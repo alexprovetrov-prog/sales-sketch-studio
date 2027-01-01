@@ -10,6 +10,12 @@ An example extension for [Excalidraw](https://github.com/excalidraw/excalidraw),
 - Editable native Excalidraw shapes and arrows; export to a .excalidraw file.
 - Responsive sidebar, local processing and no application backend.
 
+## Sales demo and pilot offer
+
+Open [demo.html](demo.html) in a browser (download the file from GitHub first). It includes a three-step interactive calculation, printable sample proposal and a local request draft. See [OFFER.ru.md](OFFER.ru.md) for the proposed pilot scope and personalized message. The 14,900 ₽ price is a hypothesis, not a license fee or a confirmed sale.
+
+Regenerate the standalone demo after changing the product modules with `npm run build:landing`, then run `npm test`.
+
 ## Run
 
 Node.js 20.19+ or 22.12+ and npm:
