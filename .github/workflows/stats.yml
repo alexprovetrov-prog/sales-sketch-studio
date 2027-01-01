@@ -20,6 +20,8 @@ jobs:
     name: Bundle size
     runs-on: ubuntu-latest
     environment: stats
+    env:
+      CAN_POST_STATS: ${{ secrets.OSS_STATS_TOKEN != '' && 'true' || 'false' }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
       - name: Setup pnpm
@@ -36,7 +38,9 @@ jobs:
         env:
           VITE_APP_GIT_SHA: ${{ github.sha }}
           VITE_APP_ENABLE_ESLINT: "false"
+      # Measurements still run in forks without the upstream publishing token.
       - name: Post to the Excalidraw+ admin
+        if: env.CAN_POST_STATS == 'true'
         run: node scripts/stats/post.mjs bundle excalidraw-app/build/bundle-stats.json
         env:
           OSS_STATS_TOKEN: ${{ secrets.OSS_STATS_TOKEN }}
@@ -51,6 +55,7 @@ jobs:
     env:
       # master before the push; runs started by hand compare with the parent
       BEFORE: ${{ github.event.before }}
+      CAN_POST_STATS: ${{ secrets.OSS_STATS_TOKEN != '' && 'true' || 'false' }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
         with:
@@ -71,7 +76,9 @@ jobs:
           pnpm exec playwright install --with-deps chromium
       - name: Measure this commit and the one before it
         run: pnpm stats:compare --base "${BEFORE:-HEAD^}" --iterations 6 --out perf.json
+      # Measurements still run in forks without the upstream publishing token.
       - name: Post to the Excalidraw+ admin
+        if: env.CAN_POST_STATS == 'true'
         run: node scripts/stats/post.mjs perf perf.json
         env:
           OSS_STATS_TOKEN: ${{ secrets.OSS_STATS_TOKEN }}
