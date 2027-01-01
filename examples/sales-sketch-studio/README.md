@@ -25,6 +25,10 @@ Open the localhost address printed by Vite. For a production bundle run `npm run
 
 Choose a template, adjust inputs, then select **Создать схему**. Replacing an existing scene requires confirmation. Use **Скачать .excalidraw** to save the editable scene. Export before closing: the example does not persist scenes automatically.
 
+## Commercial proposal
+
+Open **Коммерческое предложение** in the sidebar, enter a service, quantity and unit price, then download the HTML draft. Open it in a browser and print to PDF. The proposal is generated locally; nothing is sent to the client. Client name and terms are optional.
+
 ## Attribution
 
 Excalidraw is maintained by the Excalidraw contributors and distributed under the MIT license. See the root [LICENSE](../../LICENSE) and [upstream](https://github.com/excalidraw/excalidraw). The new example is distributed under the same MIT terms. Third-party dependencies retain their respective licenses.
