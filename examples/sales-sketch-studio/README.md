@@ -27,7 +27,7 @@ Choose a template, adjust inputs, then select **Создать схему**. Rep
 
 ## Commercial proposal
 
-Open **Коммерческое предложение** in the sidebar, enter a service, quantity and unit price, then download the HTML draft. Open it in a browser and print to PDF. The proposal is generated locally; nothing is sent to the client. Client name and terms are optional.
+Open **Коммерческое предложение** in the sidebar, add one or more line items with a service, quantity and unit price, review the total, then download the HTML draft. Open it in a browser and print to PDF. The proposal is generated locally; nothing is sent to the client. Client name and terms are optional.
 
 ## Attribution
 
