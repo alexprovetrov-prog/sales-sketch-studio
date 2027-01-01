@@ -1,0 +1,34 @@
+# Sales Sketch Studio
+
+An example extension for [Excalidraw](https://github.com/excalidraw/excalidraw), not an official Excalidraw product. The upstream repository and its MIT license remain intact. This standalone example embeds the published Excalidraw React component.
+
+## What it adds
+
+- B2B, freelance and agency funnel templates.
+- Editable lead counts, conversion rates and average deal value.
+- Expected deal count and revenue, calculated before drawing.
+- Editable native Excalidraw shapes and arrows; export to a .excalidraw file.
+- Responsive sidebar, local processing and no application backend.
+
+## Run
+
+Node.js 20.19+ or 22.12+ and npm:
+
+~~~sh
+cd examples/sales-sketch-studio
+npm install
+npm test
+npm run dev
+~~~
+
+Open the localhost address printed by Vite. For a production bundle run `npm run build`. The default template is a hypothetical example, not a sales forecast. Fractional expected deals are retained for revenue calculation; actual deals are whole numbers.
+
+Choose a template, adjust inputs, then select **Создать схему**. Replacing an existing scene requires confirmation. Use **Скачать .excalidraw** to save the editable scene. Export before closing: the example does not persist scenes automatically.
+
+## Attribution
+
+Excalidraw is maintained by the Excalidraw contributors and distributed under the MIT license. See the root [LICENSE](../../LICENSE) and [upstream](https://github.com/excalidraw/excalidraw). The new example is distributed under the same MIT terms. Third-party dependencies retain their respective licenses.
+
+## Tests
+
+`npm test` checks conversion arithmetic, validation and scene structure. The UI uses the official `@excalidraw/excalidraw` 0.18.0 package.
