@@ -1,10 +1,10 @@
-import React,{useMemo,useState} from "react";
+import React,{useMemo,useRef,useState} from "react";
 import {createRoot} from "react-dom/client";
 import {Excalidraw,convertToExcalidrawElements,serializeAsJSON} from "@excalidraw/excalidraw";
 import "@excalidraw/excalidraw/index.css";
 import {templates,calculate,sceneSkeleton} from "./funnel.mjs";
 import "./style.css";
-import {quoteHTML,quoteTotal} from "./quote.mjs";
+import {quoteHTML,quoteGrandTotal} from "./quote.mjs";
 
 function App(){
   const [kind,setKind]=useState("b2b");
@@ -13,9 +13,14 @@ function App(){
   const [rates,setRates]=useState([...templates.b2b.rates]);
   const [api,setApi]=useState(null);
   const [error,setError]=useState("");
-  const [quote,setQuote]=useState({client:"",title:"",quantity:1,price:50000,terms:""});
+  const nextLineId=useRef(1);
+  const [quote,setQuote]=useState({client:"",items:[{id:0,title:"",quantity:1,price:50000}],terms:""});
   const changeQuote=(key,value)=>setQuote(q=>({...q,[key]:value}));
-  const quoteValid=useMemo(()=>{try{return !!quote.title.trim() && Number.isFinite(quoteTotal(quote.quantity,quote.price));}catch{return false;}},[quote]);
+  const changeLine=(id,key,value)=>setQuote(q=>({...q,items:q.items.map(l=>l.id===id?{...l,[key]:value}:l)}));
+  const addLine=()=>{const id=nextLineId.current++;setQuote(q=>({...q,items:[...q.items,{id,title:"",quantity:1,price:0}]}));};
+  const removeLine=id=>setQuote(q=>({...q,items:q.items.filter(l=>l.id!==id)}));
+  const quoteSum=useMemo(()=>{try{return quoteGrandTotal(quote.items);}catch{return null;}},[quote.items]);
+  const quoteValid=quoteSum!==null && quote.items.every(l=>!!l.title.trim());
   const input={stages:templates[kind].stages,rates,leads,value};
   const summary=useMemo(()=>{try{return calculate(input)}catch{return null}},[kind,rates,leads,value]);
   const initial=useMemo(()=>({elements:convertToExcalidrawElements(sceneSkeleton({...templates.b2b}))}),[]);
@@ -52,9 +57,14 @@ function App(){
     <button disabled={!api||!summary} onClick={draw}>Создать схему</button><button className="secondary" disabled={!api} onClick={save}>Скачать .excalidraw</button>
     <details className="quote"><summary>Коммерческое предложение</summary>
       <label>Заказчик (необязательно)<input value={quote.client} onChange={e=>changeQuote("client",e.target.value)} /></label>
-      <label>Услуга или товар<input value={quote.title} onChange={e=>changeQuote("title",e.target.value)} /></label>
-      <label>Количество<input type="number" min="1" step="1" value={Number.isNaN(quote.quantity)?"":quote.quantity} onChange={e=>changeQuote("quantity",e.target.value===""?NaN:Number(e.target.value))} /></label>
-      <label>Цена за единицу, ₽<input type="number" min="0" step="0.01" value={Number.isNaN(quote.price)?"":quote.price} onChange={e=>changeQuote("price",e.target.value===""?NaN:Number(e.target.value))} /></label>
+      {quote.items.map((line,i)=><fieldset className="quote-line" key={line.id}><legend>Позиция {i+1}</legend>
+        <label>Услуга или товар<input value={line.title} onChange={e=>changeLine(line.id,"title",e.target.value)} /></label>
+        <label>Количество<input type="number" min="1" step="1" value={Number.isNaN(line.quantity)?"":line.quantity} onChange={e=>changeLine(line.id,"quantity",e.target.value===""?NaN:Number(e.target.value))} /></label>
+        <label>Цена за единицу, ₽<input type="number" min="0" step="0.01" value={Number.isNaN(line.price)?"":line.price} onChange={e=>changeLine(line.id,"price",e.target.value===""?NaN:Number(e.target.value))} /></label>
+        {quote.items.length>1&&<button className="secondary" type="button" onClick={()=>removeLine(line.id)}>Удалить позицию</button>}
+      </fieldset>)}
+      <button className="secondary" type="button" onClick={addLine}>Добавить позицию</button>
+      <p aria-live="polite"><strong>{quoteSum===null?"Проверьте количество и цены":"Итого: "+quoteSum.toLocaleString("ru-RU",{style:"currency",currency:"RUB"})}</strong></p>
       <label>Условия (необязательно)<textarea value={quote.terms} onChange={e=>changeQuote("terms",e.target.value)} /></label>
       <button disabled={!quoteValid} onClick={saveQuote}>Скачать КП (HTML)</button>
       <small>Откройте файл в браузере и выберите печать в PDF. Данные не отправляются.</small>
